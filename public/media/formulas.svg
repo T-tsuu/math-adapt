@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="420" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDFAF3" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#E9DCC4" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <rect width="420" height="500" rx="28" fill="url(#bg)"/>
+  <g stroke="#26211A" stroke-opacity="0.08">
+    <path d="M28 88H392M28 194H392M28 300H392M28 406H392"/>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" fill="#26211A">
+    <text x="34" y="44" font-size="11" font-style="normal" fill-opacity="0.45" font-family="monospace" letter-spacing="2">FICHE · LIMITES</text>
+    <text x="34" y="160" font-size="34">lim<tspan font-size="16" dy="10" dx="-48">x→0</tspan><tspan dy="-10" dx="60">sin(x) / x = 1</tspan></text>
+    <text x="34" y="266" font-size="32">f′(x) = <tspan fill="#C76A42">d/dx</tspan> [ f∘g ]</text>
+    <text x="34" y="374" font-size="32">∫<tspan font-size="16" dy="10" dx="-14">a</tspan><tspan font-size="16" dy="-24" dx="-6">b</tspan><tspan dy="14" dx="14">f(x) dx</tspan></text>
+  </g>
+  <g fill="#C76A42" fill-opacity="0.15">
+    <circle cx="350" cy="130" r="38"/>
+    <circle cx="72" cy="452" r="24"/>
+  </g>
+  <path d="M34 448H386" stroke="#C76A42" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <text x="34" y="474" font-family="monospace" font-size="11" fill="#655B4D" letter-spacing="1.5">6 CHAPITRES · ANALYSE 1</text>
+</svg>

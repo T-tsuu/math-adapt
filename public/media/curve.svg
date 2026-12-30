@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="640" y2="440" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDFAF3"/>
+      <stop offset="1" stop-color="#EDE2CE"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="120" x2="0" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C76A42" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#C76A42" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="curve" x1="80" y1="80" x2="560" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C76A42"/>
+      <stop offset="1" stop-color="#A6532F"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="440" rx="28" fill="url(#paper)"/>
+  <g stroke="#26211A" stroke-opacity="0.08" stroke-width="1">
+    <path d="M80 40V400M160 40V400M240 40V400M320 40V400M400 40V400M480 40V400M560 40V400"/>
+    <path d="M40 60H600M40 120H600M40 180H600M40 240H600M40 300H600M40 360H600"/>
+  </g>
+  <path d="M40 240H600M320 40V400" stroke="#26211A" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path d="M594 236l8 4-8 4M316 46l4-8 4 8" stroke="#26211A" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M160 300C200 300 232 286 262 252C300 208 336 128 392 114C444 102 486 146 540 196L540 240H160Z" fill="url(#area)"/>
+  <path d="M96 344C154 336 196 310 232 262C280 194 318 126 382 112C440 100 486 146 552 182" stroke="url(#curve)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M300 176L420 128" stroke="#6C7D5E" stroke-width="1.6" stroke-dasharray="5 5"/>
+  <circle cx="382" cy="112" r="6" fill="#FDFAF3" stroke="#C76A42" stroke-width="3"/>
+  <circle cx="232" cy="262" r="4.5" fill="#6C7D5E"/>
+  <g fill="#26211A" fill-opacity="0.55" font-family="Georgia, serif" font-style="italic" font-size="16">
+    <text x="392" y="96">f(x)</text>
+    <text x="566" y="248">x</text>
+    <text x="298" y="54">y</text>
+    <text x="166" y="276" fill="#6C7D5E">a</text>
+    <text x="524" y="276" fill="#6C7D5E">b</text>
+  </g>
+  <g fill="#26211A" fill-opacity="0.38" font-family="monospace" font-size="11" letter-spacing="1.5">
+    <text x="44" y="40">ANALYSE 1 · INTÉGRATION</text>
+  </g>
+</svg>
