@@ -9,7 +9,8 @@ import { ArrowDown, ArrowUpRight, Check, Sparkles } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { getPointerTilt } from "@/utils/motion";
-import { COPY } from "../constants/copy";
+import { onPreloaderDone } from "@/utils/preloader";
+import { COPY, SHOW_HERO_EYEBROW } from "../constants/copy";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,25 +30,28 @@ export function HeroSection() {
   useEffect(() => {
     if (reducedMotion || !rootRef.current) return;
 
+    let unsubscribe: (() => void) | undefined;
     const ctx = gsap.context(() => {
-      // Staggered entrance from the Y axis with slight rotation.
-      gsap.from("[data-hero-in]", {
-        y: 44,
-        rotate: -1.4,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.1,
-        ease: "power3.out",
-      });
+      // Entrance starts after the first-visit preloader lifts the curtain.
+      unsubscribe = onPreloaderDone(() => {
+        gsap.from("[data-hero-in]", {
+          y: 44,
+          rotate: -1.4,
+          opacity: 0,
+          duration: 1,
+          stagger: 0.1,
+          ease: "power3.out",
+        });
 
-      gsap.from(cardRef.current, {
-        y: 80,
-        rotateX: 18,
-        rotateY: -22,
-        opacity: 0,
-        duration: 1.2,
-        delay: 0.28,
-        ease: "power3.out",
+        gsap.from(cardRef.current, {
+          y: 80,
+          rotateX: 18,
+          rotateY: -22,
+          opacity: 0,
+          duration: 1.2,
+          delay: 0.28,
+          ease: "power3.out",
+        });
       });
 
       // Floating idle motion (transform only, GPU friendly).
@@ -100,7 +104,10 @@ export function HeroSection() {
       });
     }, rootRef);
 
-    return () => ctx.revert();
+    return () => {
+      unsubscribe?.();
+      ctx.revert();
+    };
   }, [reducedMotion]);
 
   const onCardPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -160,13 +167,15 @@ export function HeroSection() {
 
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-5 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
         <div ref={copyRef} className="will-change-transform">
-          <div
-            data-hero-in
-            className="mb-7 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-cream-0/70 px-4 py-1.5 font-mono text-[10px] tracking-[0.2em] text-ink-soft backdrop-blur-md"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-terracotta" />
-            {t.eyebrow}
-          </div>
+          {SHOW_HERO_EYEBROW && (
+            <div
+              data-hero-in
+              className="mb-7 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-cream-0/70 px-4 py-1.5 font-mono text-[10px] tracking-[0.2em] text-ink-soft backdrop-blur-md"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-terracotta" />
+              {t.eyebrow}
+            </div>
+          )}
 
           <h1 className="font-display text-[clamp(3.4rem,7.4vw,6.6rem)] leading-[0.94] tracking-[-0.03em] text-ink">
             <span data-hero-in className="block">
@@ -212,7 +221,7 @@ export function HeroSection() {
             onPointerMove={onCardPointerMove}
             onPointerLeave={onCardPointerLeave}
             data-cursor={language === "fr" ? "Résoudre" : "Solve"}
-            className="glass iso-tilt floating-shadow relative w-[min(100%,420px)] rounded-[30px] p-6 sm:p-8 will-change-transform"
+            className="glass-opaque iso-tilt floating-shadow relative w-[min(100%,420px)] rounded-[30px] p-6 sm:p-8 will-change-transform"
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-[10px] tracking-[0.18em] text-ink-soft">
@@ -223,22 +232,22 @@ export function HeroSection() {
               </span>
             </div>
 
-            <div className="mt-7 rounded-2xl border border-ink/8 bg-cream-0/75 px-5 py-6">
-              <p className="font-display text-2xl tracking-tight text-ink sm:text-3xl">
+            <div className="mt-7 rounded-2xl border border-ink/12 bg-cream-0 px-5 py-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+              <p className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
                 {t.cardPrompt}
               </p>
             </div>
 
-            <div className="mt-5 flex items-center justify-between rounded-2xl border border-sage/25 bg-sage/8 px-5 py-3.5">
-              <span className="font-mono text-sm text-ink">{t.cardAnswer}</span>
+            <div className="mt-5 flex items-center justify-between rounded-2xl border border-sage/25 bg-sage/12 px-5 py-3.5">
+              <span className="font-mono text-sm font-semibold text-ink">{t.cardAnswer}</span>
               <span className="inline-flex items-center gap-1 rounded-full bg-sage px-2.5 py-1 text-[11px] font-semibold text-cream-0">
                 <Check className="h-3 w-3" />
                 {t.cardFeedback}
               </span>
             </div>
 
-            <div className="mt-5 flex items-start gap-2.5 rounded-2xl bg-ink/5 px-4 py-3 text-[12px] leading-relaxed text-ink-soft">
-              <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+            <div className="mt-5 flex items-start gap-2.5 rounded-2xl bg-ink/8 px-4 py-3 text-[12px] leading-relaxed text-ink">
+              <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta" />
               {t.cardHint}
             </div>
           </div>
@@ -247,7 +256,7 @@ export function HeroSection() {
           <div
             ref={badgeRef}
             aria-hidden="true"
-            className="glass absolute -top-2 -right-1 hidden rounded-2xl px-4 py-3 sm:block will-change-transform"
+            className="glass-opaque absolute -top-2 -right-1 hidden rounded-2xl px-4 py-3 sm:block will-change-transform"
           >
             <p className="font-mono text-[9px] tracking-[0.16em] text-ink-soft">PROGRESSION</p>
             <p className="font-display text-2xl text-ink">72%</p>
@@ -256,7 +265,7 @@ export function HeroSection() {
           <div
             ref={chipRef}
             aria-hidden="true"
-            className="glass absolute -bottom-1 -left-3 hidden rounded-2xl p-3 sm:block will-change-transform"
+            className="glass-opaque absolute -bottom-1 -left-3 hidden rounded-2xl p-3 sm:block will-change-transform"
           >
             <Image
               src="/media/curve.svg"

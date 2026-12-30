@@ -79,4 +79,11 @@ describe("LandingPage", () => {
     expect(screen.getByRole("img", { name: /Courbe de fonction/ })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: /Fiche de formules/ })).toBeInTheDocument();
   });
+
+  it("hides the hero eyebrow pill and uses an opaque readable exercise card", () => {
+    const { container } = renderLanding();
+    expect(screen.queryByText("ANALYSE 1 · L1 S1 · ALGÉRIE")).not.toBeInTheDocument();
+    expect(container.querySelector(".glass-opaque.iso-tilt")).toBeInTheDocument();
+    expect(screen.getByText(/f\(x\) = x²·eˣ/)).toHaveClass("font-semibold");
+  });
 });

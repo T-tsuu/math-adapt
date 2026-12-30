@@ -73,6 +73,22 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
+/* Near-opaque variant for 3D-transformed cards where backdrop-filter can wash out content */
+.glass-opaque {
+  background: linear-gradient(
+    145deg,
+    rgba(253, 250, 243, 0.98),
+    rgba(244, 235, 219, 0.96)
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 28px 60px rgba(72, 53, 28, 0.15),
+    0 6px 18px rgba(72, 53, 28, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
 .glass-dark {
   background: linear-gradient(
     145deg,
@@ -153,6 +169,18 @@ button,
     border-color 0.35s ease-out,
     transform 0.35s ease-out,
     opacity 0.35s ease-out;
+}
+
+/* ---------- First-visit preloader ---------- */
+
+.preloader {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader[data-done="true"] {
+  display: none;
 }
 
 /* ---------- Custom cursor ---------- */

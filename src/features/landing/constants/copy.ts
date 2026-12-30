@@ -1,5 +1,8 @@
 import type { Language } from "@/components/LanguageProvider";
 
+/** Toggle back to true to restore the hero eyebrow pill ("ANALYSE 1 · L1 S1 · ALGÉRIE"). */
+export const SHOW_HERO_EYEBROW = false;
+
 export interface LandingCopy {
   hero: {
     eyebrow: string;

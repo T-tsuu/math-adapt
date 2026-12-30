@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { COPY } from "./copy";
+import { COPY, SHOW_HERO_EYEBROW } from "./copy";
 
 describe("landing copy", () => {
+  it("keeps the hero eyebrow disabled but available to restore", () => {
+    expect(SHOW_HERO_EYEBROW).toBe(false);
+    expect(COPY.fr.hero.eyebrow).toBe("ANALYSE 1 · L1 S1 · ALGÉRIE");
+    expect(COPY.en.hero.eyebrow).toBe("ANALYSE 1 · YEAR 1 · ALGERIA");
+  });
   it("provides both French and English with identical structure", () => {
     expect(Object.keys(COPY)).toEqual(["fr", "en"]);
     expect(Object.keys(COPY.fr)).toEqual(Object.keys(COPY.en));

@@ -5,8 +5,17 @@ import { afterEach, beforeEach, vi } from "vitest";
 // GSAP animations are verified by their DOM/state effects; jsdom has no compositor.
 vi.mock("gsap", () => {
   const quickTo = vi.fn(() => vi.fn());
+  const timeline = vi.fn(() => {
+    const instance: Record<string, unknown> = {};
+    const chain = vi.fn(() => instance);
+    instance.fromTo = chain;
+    instance.to = chain;
+    instance.call = chain;
+    return instance;
+  });
   return {
     default: {
+      timeline,
       registerPlugin: vi.fn(),
       context: vi.fn((fn: () => void) => {
         fn();
