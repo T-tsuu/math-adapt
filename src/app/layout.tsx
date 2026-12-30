@@ -7,7 +7,6 @@ import {
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { CustomCursor } from "@/components/CustomCursor";
 import { Preloader } from "@/components/Preloader";
-import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
 const instrument = Instrument_Serif({
@@ -50,7 +49,6 @@ export default function RootLayout({
         <LanguageProvider>
           <Preloader />
           <CustomCursor />
-          <SiteHeader />
           {children}
         </LanguageProvider>
       </body>

@@ -38,6 +38,12 @@ vi.mock("gsap/ScrollTrigger", () => ({
   },
 }));
 
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/dashboard",
+  useParams: () => ({}),
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn(), forward: vi.fn() }),
+}));
+
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
