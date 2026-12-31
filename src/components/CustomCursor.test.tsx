@@ -69,6 +69,19 @@ describe("CustomCursor", () => {
     expect(document.documentElement.classList.contains("has-custom-cursor")).toBe(false);
   });
 
+  it("reappears after a quick leave/re-enter without needing to leave the page again", () => {
+    render(<CustomCursor />);
+    fireEvent.pointerMove(document.body, { clientX: 10, clientY: 10 });
+    fireEvent.pointerLeave(document);
+    fireEvent.pointerMove(document.body, { clientX: 40, clientY: 50 });
+
+    expect(gsap.killTweensOf).toHaveBeenCalledWith(expect.anything(), "opacity");
+    expect(gsap.set).toHaveBeenLastCalledWith(
+      expect.anything(),
+      expect.objectContaining({ x: 40, y: 50, opacity: 1 }),
+    );
+  });
+
   it("hides on pointer leave and cleans up on unmount", () => {
     const { unmount } = render(<CustomCursor />);
     fireEvent.pointerMove(document.body, { clientX: 10, clientY: 10 });

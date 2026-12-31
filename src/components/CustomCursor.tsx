@@ -27,10 +27,16 @@ export function CustomCursor() {
 
     let visible = false;
 
+    const show = (x: number, y: number) => {
+      // Cancel any in-flight fade-out so a quick re-entry cannot be overwritten by it.
+      gsap.killTweensOf([dot, ring], "opacity");
+      gsap.set([dot, ring], { x, y, opacity: 1 });
+      visible = true;
+    };
+
     const onPointerMove = (event: PointerEvent) => {
       if (!visible) {
-        visible = true;
-        gsap.set([dot, ring], { x: event.clientX, y: event.clientY, opacity: 1 });
+        show(event.clientX, event.clientY);
       }
       moveDotX(event.clientX);
       moveDotY(event.clientY);
@@ -48,6 +54,7 @@ export function CustomCursor() {
 
     const onPointerLeave = () => {
       visible = false;
+      gsap.killTweensOf([dot, ring], "opacity");
       gsap.to([dot, ring], { opacity: 0, duration: 0.25 });
     };
 
