@@ -20,6 +20,7 @@ interface TutorRequestBody {
   language?: unknown;
   exerciseId?: unknown;
   category?: unknown;
+  proofSketch?: unknown;
   history?: unknown;
 }
 
@@ -39,7 +40,11 @@ export async function POST(request: Request) {
     typeof body.category === "string" && VALID_CATEGORIES.has(body.category as ErrorCategory)
       ? (body.category as ErrorCategory)
       : undefined;
-  const context = { exercise, category };
+  const proofSketch =
+    typeof body.proofSketch === "string" && body.proofSketch.trim()
+      ? body.proofSketch.trim().slice(0, 1200)
+      : undefined;
+  const context = { exercise, category, proofSketch };
 
   if (!message) {
     return NextResponse.json({ error: "Message is required" }, { status: 400 });

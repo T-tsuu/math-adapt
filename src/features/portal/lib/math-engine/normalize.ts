@@ -37,6 +37,7 @@ export function normalizeMathInput(raw: string): string {
 
   input = input.replace(/√\(([^)]+)\)/g, "sqrt($1)");
   input = input.replace(/√(\d+)/g, "sqrt($1)");
+  input = input.replace(/√([a-zA-Zπ]+)/g, "sqrt($1)");
   for (const [symbol, replacement] of Object.entries(UNICODE_MAP)) {
     input = input.split(symbol).join(replacement);
   }

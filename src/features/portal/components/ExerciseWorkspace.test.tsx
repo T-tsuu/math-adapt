@@ -25,7 +25,7 @@ describe("ExerciseWorkspace", () => {
 
   it("renders the exercise statement, input, hints button and tutor panel", () => {
     renderWorkspace();
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("sin(3x)");
+    expect(screen.getByText(/lim\(x→0\) sin\(3x\)/)).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Votre réponse" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Valider" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Indice 1" })).toBeInTheDocument();
@@ -90,5 +90,28 @@ describe("ExerciseWorkspace", () => {
 
     expect(screen.getByText("Syntaxe")).toBeInTheDocument();
     expect(window.localStorage.getItem(PROGRESS_STORAGE_KEY)).toBeNull();
+  });
+
+  it("validates proof checkpoints and offers the proof-idea tutor action", async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ mode: "fallback", reply: "Idée de démonstration." }),
+      }),
+    );
+    renderWorkspace("reels-09");
+
+    expect(screen.getByText(/Démonstration/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Idée de la démonstration" })).toBeInTheDocument();
+
+    await user.type(screen.getByRole("textbox", { name: "Votre réponse 1" }), "sup A - inf A");
+    await user.click(screen.getAllByRole("button", { name: "Vérifier" })[0]);
+    expect(screen.getByText("Exact. Cette étape est validée.")).toBeInTheDocument();
+
+    await user.type(screen.getByRole("textbox", { name: "Votre réponse 2" }), "4");
+    await user.click(screen.getAllByRole("button", { name: "Vérifier" })[1]);
+    expect(screen.getByText("Démonstration validée")).toBeInTheDocument();
   });
 });

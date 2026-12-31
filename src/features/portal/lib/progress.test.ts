@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { EXERCISES } from "../constants/exercises";
+import { EXERCISES, getChapterExercises } from "../constants/exercises";
 import {
   applyAttempt,
   chapterMastery,
@@ -42,8 +42,10 @@ describe("progress store", () => {
       },
       NOW,
     );
-    expect(chapterMastery(state, "derivation")).toBe(25);
-    expect(overallMastery(state)).toBe(Math.round((1 / 24) * 100));
+    expect(chapterMastery(state, "derivation")).toBe(
+      Math.round((1 / getChapterExercises("derivation").length) * 100),
+    );
+    expect(overallMastery(state)).toBe(Math.round((1 / EXERCISES.length) * 100));
   });
 
   it("schedules spaced reviews on success and immediate review on error", () => {

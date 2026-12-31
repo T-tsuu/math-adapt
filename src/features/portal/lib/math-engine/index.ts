@@ -12,5 +12,5 @@ export const mathjsEngine: MathEngine = {
   check: checkAnswer,
 };
 
-export { checkAnswer, isEquivalent } from "./check";
+export { checkAnswer, checkCheckpoint, isEquivalent, normalizeTextAnswer } from "./check";
 export { normalizeMathInput } from "./normalize";

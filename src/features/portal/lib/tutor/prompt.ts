@@ -4,7 +4,11 @@ import type { ErrorCategory, Exercise } from "../../types/exercise";
 /** System prompt that keeps the model pedagogical and grounded in the detected error. */
 export function buildSystemPrompt(
   language: Language,
-  context: { exercise?: Exercise; category?: ErrorCategory },
+  context: {
+    exercise?: Exercise;
+    category?: ErrorCategory;
+    proofSketch?: string;
+  },
 ): string {
   const base =
     language === "fr"
@@ -20,5 +24,9 @@ export function buildSystemPrompt(
       ? `\nDetected error category: ${context.category}.`
       : "";
 
-  return `${base}\n\nCurrent exercise: ${statement}${category}\nFirst hint (do not reveal it immediately unless the student is stuck): ${hint}`;
+  const sketch = context.proofSketch
+    ? `\nReference proof outline (use it to check the student's reasoning, never paste it verbatim): ${context.proofSketch}`
+    : "";
+
+  return `${base}\n\nCurrent exercise: ${statement}${category}\nFirst hint (do not reveal it immediately unless the student is stuck): ${hint}${sketch}`;
 }

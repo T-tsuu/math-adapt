@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { MathText } from "@/components/MathText";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -72,9 +73,10 @@ export function ChapterView({ chapter }: { chapter: Chapter }) {
                     </Badge>
                   )}
                 </div>
-                <p className="mt-3 font-display text-xl text-ink">
-                  {exercise.prompt[language]}
-                </p>
+                <MathText
+                  text={exercise.prompt[language]}
+                  className="mt-3 font-display text-xl text-ink"
+                />
                 <p className="mt-1 font-mono text-[10px] text-ink-soft">
                   {exercise.topic[language]}
                 </p>

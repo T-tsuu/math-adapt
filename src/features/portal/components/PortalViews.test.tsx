@@ -2,7 +2,11 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { LanguageProvider } from "@/components/LanguageProvider";
-import { CHAPTER_BY_SLUG, EXERCISES } from "../constants/exercises";
+import {
+  CHAPTER_BY_SLUG,
+  EXERCISES,
+  getChapterExercises,
+} from "../constants/exercises";
 import { ChapterView } from "./ChapterView";
 import { DashboardOverview } from "./DashboardOverview";
 import { ExerciseCatalog } from "./ExerciseCatalog";
@@ -23,7 +27,9 @@ describe("portal views", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Votre progression",
     );
-    expect(screen.getByText("Résolus").nextElementSibling).toHaveTextContent("0 / 24");
+    expect(screen.getByText("Résolus").nextElementSibling).toHaveTextContent(
+      `0 / ${EXERCISES.length}`,
+    );
     expect(screen.getByRole("link", { name: /Continuer/ })).toHaveAttribute(
       "href",
       `/dashboard/exercises/${EXERCISES[0].id}`,
@@ -34,7 +40,8 @@ describe("portal views", () => {
     );
   });
 
-  it("renders all 24 exercise cards in the catalogue", () => {
+  it("renders every exercise card in the catalogue and filters by difficulty", async () => {
+    const user = userEvent.setup();
     renderView(<ExerciseCatalog />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Tous les exercices",
@@ -42,15 +49,24 @@ describe("portal views", () => {
     const links = screen.getAllByRole("link").filter((link) =>
       (link.getAttribute("href") ?? "").startsWith("/dashboard/exercises/"),
     );
-    expect(links).toHaveLength(24);
+    expect(links).toHaveLength(EXERCISES.length);
+
+    await user.click(screen.getByRole("button", { name: "Démonstration" }));
+    const proofLinks = screen.getAllByRole("link").filter((link) =>
+      (link.getAttribute("href") ?? "").startsWith("/dashboard/exercises/"),
+    );
+    expect(proofLinks.length).toBe(EXERCISES.filter((e) => e.kind === "proof").length);
+    expect(proofLinks.length).toBeGreaterThanOrEqual(6);
   });
 
-  it("renders a chapter view with its 4 exercises", () => {
+  it("renders a chapter view with all of its exercises", () => {
     renderView(<ChapterView chapter={CHAPTER_BY_SLUG["derivation"]} />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Dérivation");
-    expect(screen.getAllByRole("link").filter((link) =>
-      (link.getAttribute("href") ?? "").startsWith("/dashboard/exercises/"),
-    )).toHaveLength(4);
+    expect(
+      screen.getAllByRole("link").filter((link) =>
+        (link.getAttribute("href") ?? "").startsWith("/dashboard/exercises/"),
+      ),
+    ).toHaveLength(getChapterExercises("derivation").length);
   });
 
   it("lets the standalone tutor switch between free chat and exercise context", async () => {

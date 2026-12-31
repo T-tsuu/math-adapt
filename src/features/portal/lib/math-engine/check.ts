@@ -1,5 +1,10 @@
 import { create, all, type MathNode } from "mathjs";
-import type { CheckResult, Exercise, LocalizedText } from "../../types/exercise";
+import type {
+  Checkpoint,
+  CheckResult,
+  Exercise,
+  LocalizedText,
+} from "../../types/exercise";
 import { normalizeMathInput } from "./normalize";
 
 const math = create(all);
@@ -163,7 +168,7 @@ export function checkAnswer(exercise: Exercise, rawAnswer: string): CheckResult 
     };
   }
 
-  for (const mistake of exercise.commonMistakes) {
+  for (const mistake of exercise.commonMistakes ?? []) {
     if (isEquivalent(normalized, normalizeMathInput(mistake.answer))) {
       return {
         status: "incorrect",
@@ -207,4 +212,67 @@ export function checkAnswer(exercise: Exercise, rawAnswer: string): CheckResult 
     message: GENERIC_MESSAGES.algebra,
     expected: exercise.answerDisplay,
   };
+}
+
+/** Normalize a short conceptual answer for text-based proof checkpoints. */
+export function normalizeTextAnswer(raw: string): string {
+  return raw
+    .replace(/[–—−]/g, "-")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\$/g, "")
+    .replace(/\\(left|right|text|operatorname)/g, "")
+    .replace(/[^a-z0-9+\-*/^=<>()]|\\neq/g, "")
+    .trim();
+}
+
+/** Verify one checkpoint of a proof exercise (text match or mathjs equivalence). */
+export function checkCheckpoint(checkpoint: Checkpoint, rawAnswer: string): CheckResult {
+  if (checkpoint.kind === "text") {
+    const normalized = normalizeTextAnswer(rawAnswer);
+    if (!normalized) return { status: "invalid", message: GENERIC_MESSAGES.empty };
+    const accepted = [checkpoint.answerDisplay, ...(checkpoint.aliases ?? [])].map(
+      normalizeTextAnswer,
+    );
+    if (accepted.some((value) => value && value === normalized)) {
+      return {
+        status: "correct",
+        message: {
+          fr: "Exact. Cette étape est validée.",
+          en: "Correct. This step is validated.",
+        },
+      };
+    }
+    return {
+      status: "incorrect",
+      category: "method",
+      message: {
+        fr: "Ce n'est pas l'étape clé attendue. Reprenez la définition ou demandez un indice.",
+        en: "This isn't the expected key step. Revisit the definition or ask for a hint.",
+      },
+      expected: checkpoint.answerDisplay,
+    };
+  }
+
+  return checkAnswer(
+    {
+      id: checkpoint.id,
+      chapter: "reels-ensembles",
+      index: 0,
+      difficulty: "difficile",
+      topic: { fr: "", en: "" },
+      prompt: checkpoint.prompt,
+      answer: checkpoint.answer,
+      answerDisplay: checkpoint.answerDisplay,
+      requiresConstant: checkpoint.requiresConstant,
+      hints: checkpoint.hints ?? [
+        { fr: "Reprenez la définition.", en: "Go back to the definition." },
+        { fr: "Isolez l'expression clé.", en: "Isolate the key expression." },
+        { fr: "Vérifiez par un cas simple.", en: "Check with a simple case." },
+      ],
+      commonMistakes: checkpoint.commonMistakes ?? [],
+    },
+    rawAnswer,
+  );
 }

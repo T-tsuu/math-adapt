@@ -77,6 +77,26 @@ describe("POST /api/tutor", () => {
     expect(payload.messages.at(-1)).toEqual({ role: "user", content: "Aide-moi" });
   });
 
+  it("passes the proof sketch to the system prompt when provided", async () => {
+    vi.stubEnv("OPENROUTER_API_KEY", "test-key");
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ choices: [{ message: { content: "Regardez le carré." } }] }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    await POST(
+      request({
+        message: "Comment prouver ?",
+        language: "fr",
+        exerciseId: "integration-05",
+        proofSketch: "Passer en coordonnées polaires sur R^2.",
+      }),
+    );
+    const payload = JSON.parse(fetchMock.mock.calls[0][1].body as string);
+    expect(payload.messages[0].content).toContain("coordonnées polaires");
+  });
+
   it("falls back gracefully when OpenRouter fails", async () => {
     vi.stubEnv("OPENROUTER_API_KEY", "test-key");
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 503 }));

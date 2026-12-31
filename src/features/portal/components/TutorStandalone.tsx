@@ -69,7 +69,8 @@ export function TutorStandalone() {
           >
             {EXERCISES.map((exercise) => (
               <option key={exercise.id} value={exercise.id}>
-                {exercise.prompt[language]}
+                {CHAPTERS.find((c) => c.slug === exercise.chapter)?.number}.
+                {exercise.index} · {exercise.topic[language]}
               </option>
             ))}
           </select>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Sparkles } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { MathText } from "@/components/MathText";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
@@ -130,9 +131,10 @@ export function DashboardOverview() {
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <div>
             <Badge variant="accent">{t.continue}</Badge>
-            <h2 className="mt-4 font-display text-2xl text-ink sm:text-3xl">
-              {recommended.prompt[language]}
-            </h2>
+            <MathText
+              text={recommended.prompt[language]}
+              className="mt-4 font-display text-2xl text-ink sm:text-3xl"
+            />
             <p className="mt-2 font-mono text-[10px] tracking-wider text-ink-soft">
               {CHAPTERS.find((c) => c.slug === recommended.chapter)?.name[language]} ·{" "}
               {recommended.topic[language]}

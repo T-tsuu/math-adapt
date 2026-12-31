@@ -45,6 +45,11 @@ export default function RootLayout({
       lang="fr"
       className={`${instrument.variable} ${manrope.variable} ${jetbrains.variable} h-full antialiased`}
     >
+      <head>
+        {/* Vendored local KaTeX stylesheet (avoids Turbopack CSS loader conflicts). */}
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link rel="stylesheet" href="/katex/katex.min.css" />
+      </head>
       <body className="min-h-full flex flex-col">
         <LanguageProvider>
           <Preloader />
