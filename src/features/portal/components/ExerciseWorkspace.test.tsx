@@ -61,6 +61,11 @@ describe("ExerciseWorkspace", () => {
     await user.click(screen.getByRole("button", { name: "Consulter l'indice 1" }));
     expect(screen.getByText(/sin\(u\)\/u/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Consulter l'indice 2" })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Consulter l'indice 2" }));
+    expect(screen.getByText(/Réponse attendue/)).toBeInTheDocument();
+    expect(screen.getByText("3")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Consulter l'indice/ })).not.toBeInTheDocument();
   });
 
   it("classifies a common mistake and offers the tutor explanation action", async () => {

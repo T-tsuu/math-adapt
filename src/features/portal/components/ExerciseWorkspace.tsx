@@ -26,6 +26,7 @@ const LABELS = {
     next: "Exercice suivant",
     correct: "Exact",
     incorrect: "À corriger",
+    expected: "Réponse attendue",
     nextHint: "Consulter l'indice",
     allHints: "Tous les indices ont été affichés — demandez au tuteur.",
     syntax: "Syntaxe",
@@ -43,6 +44,7 @@ const LABELS = {
     next: "Next exercise",
     correct: "Correct",
     incorrect: "Needs work",
+    expected: "Expected answer",
     nextHint: "Check hint",
     allHints: "All hints revealed — ask the tutor.",
     syntax: "Syntax",
@@ -60,6 +62,7 @@ function Feedback({
   nextHref,
   hintAction,
   hintMessage,
+  showExpected,
 }: {
   result: CheckResult;
   t: (typeof LABELS)["fr"];
@@ -67,6 +70,7 @@ function Feedback({
   nextHref: string;
   hintAction?: { number: number; onClick: () => void };
   hintMessage?: string;
+  showExpected?: boolean;
 }) {
   return (
     <div
@@ -120,7 +124,13 @@ function Feedback({
           </button>
         </div>
       )}
-      {result.status === "incorrect" && !hintAction && hintMessage && (
+      {result.status === "incorrect" && showExpected && result.expected && (
+        <p className="mt-3 font-mono text-[11px] text-ink-soft">
+          {t.expected} :{" "}
+          <MathText text={result.expected} as="span" className="text-ink" />
+        </p>
+      )}
+      {result.status === "incorrect" && !hintAction && !showExpected && hintMessage && (
         <p className="mt-3 text-[11px] text-ink-soft">{hintMessage}</p>
       )}
       {result.status === "correct" && (
@@ -404,13 +414,14 @@ export function ExerciseWorkspace({ exercise }: { exercise: Exercise }) {
                   language={language}
                   nextHref={nextHref}
                   hintAction={
-                    result.status === "incorrect" && hintsShown < 3
+                    result.status === "incorrect" && hintsShown < 2
                       ? {
                           number: hintsShown + 1,
                           onClick: () => setHintsShown((count) => Math.min(3, count + 1)),
                         }
                       : undefined
                   }
+                  showExpected={result.status === "incorrect" && hintsShown >= 2}
                   hintMessage={t.allHints}
                 />
               )}
