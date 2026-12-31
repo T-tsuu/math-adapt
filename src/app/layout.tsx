@@ -5,7 +5,6 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import { LanguageProvider } from "@/components/LanguageProvider";
-import { CustomCursor } from "@/components/CustomCursor";
 import { Preloader } from "@/components/Preloader";
 import "./globals.css";
 
@@ -54,7 +53,6 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <LanguageProvider>
           <Preloader />
-          <CustomCursor />
           {children}
         </LanguageProvider>
       </body>

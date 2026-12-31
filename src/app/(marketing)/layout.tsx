@@ -1,6 +1,7 @@
+import { CustomCursor } from "@/components/CustomCursor";
 import { SiteHeader } from "@/components/SiteHeader";
 
-/** Marketing surface: uses the floating top navigation bar. */
+/** Marketing surface: floating top navigation bar and custom cursor. */
 export default function MarketingLayout({
   children,
 }: {
@@ -8,6 +9,7 @@ export default function MarketingLayout({
 }) {
   return (
     <>
+      <CustomCursor />
       <SiteHeader />
       {children}
     </>
