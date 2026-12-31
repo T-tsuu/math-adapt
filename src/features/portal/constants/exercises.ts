@@ -57,7 +57,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Cherchez un dénominateur commun.", en: "Find a common denominator." },
       { fr: "Le dénominateur commun est 12.", en: "The common denominator is 12." },
-      { fr: "3/4 = 9/12 et 5/6 = 10/12.", en: "3/4 = 9/12 and 5/6 = 10/12." },
+      { fr: "3/4 + 5/6 = 9/12 + 10/12 = 19/12.", en: "3/4 + 5/6 = 9/12 + 10/12 = 19/12." },
     ],
     commonMistakes: [
       {
@@ -82,7 +82,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Isolez le terme en x.", en: "Isolate the x term." },
       { fr: "Ajoutez 5 des deux côtés.", en: "Add 5 to both sides." },
-      { fr: "2x = 14, puis divisez par 2.", en: "2x = 14, then divide by 2." },
+      { fr: "2x = 14, donc x = 7.", en: "2x = 14, so x = 7." },
     ],
     commonMistakes: [
       {
@@ -118,7 +118,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "L'intersection garde les points communs aux deux intervalles.", en: "The intersection keeps points common to both intervals." },
       { fr: "La borne inférieure est le maximum des deux bornes gauche.", en: "The lower bound is the maximum of the left bounds." },
-      { fr: "max(1, 3) = 3 et min(5, 7) = 5.", en: "max(1, 3) = 3 and min(5, 7) = 5." },
+      { fr: "[1, 5] ∩ [3, 7] = [3, 5].", en: "[1, 5] ∩ [3, 7] = [3, 5]." },
     ],
     commonMistakes: [
       {
@@ -143,7 +143,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "La valeur absolue d'un nombre négatif est positive.", en: "The absolute value of a negative number is positive." },
       { fr: "|−7| = 7 et 2³ = 8.", en: "|−7| = 7 and 2³ = 8." },
-      { fr: "Additionnez 7 et 8.", en: "Add 7 and 8." },
+      { fr: "|−7| + 2³ = 7 + 8 = 15.", en: "|−7| + 2³ = 7 + 8 = 15." },
     ],
     commonMistakes: [
       {
@@ -211,7 +211,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Divisez numérateur et dénominateur par la plus forte puissance.", en: "Divide numerator and denominator by the highest power." },
       { fr: "Divisez par x².", en: "Divide by x²." },
-      { fr: "(2 + 1/x²) / (1 − 3/x²) → 2/1.", en: "(2 + 1/x²) / (1 − 3/x²) → 2/1." },
+      { fr: "(2 + 1/x²) / (1 − 3/x²) → 2/1 = 2.", en: "(2 + 1/x²) / (1 − 3/x²) → 2/1 = 2." },
     ],
     commonMistakes: [
       {
@@ -244,7 +244,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "C'est le taux d'accroissement de exp en 0.", en: "This is the difference quotient of exp at 0." },
       { fr: "exp(0) = 1 et exp′(0) = exp(0).", en: "exp(0) = 1 and exp′(0) = exp(0)." },
-      { fr: "exp(x) = 1 + x + o(x).", en: "exp(x) = 1 + x + o(x)." },
+      { fr: "exp(x) = 1 + x + o(x), donc (exp(x) − 1)/x → 1.", en: "exp(x) = 1 + x + o(x), so (exp(x) − 1)/x → 1." },
     ],
     commonMistakes: [
       {
@@ -277,7 +277,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Factorisez x² − 1.", en: "Factor x² − 1." },
       { fr: "x² − 1 = (x − 1)(x + 1).", en: "x² − 1 = (x − 1)(x + 1)." },
-      { fr: "Simplifiez par (x − 1) puis remplacez x par 1.", en: "Cancel (x − 1), then substitute x = 1." },
+      { fr: "(x² − 1)/(x − 1) = x + 1 → 2.", en: "(x² − 1)/(x − 1) = x + 1 → 2." },
     ],
     commonMistakes: [
       {
@@ -345,7 +345,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Utilisez (uⁿ)′ = n·u′·uⁿ⁻¹.", en: "Use (uⁿ)′ = n·u′·uⁿ⁻¹." },
       { fr: "u = 3x + 1, donc u′ = 3.", en: "u = 3x + 1, so u′ = 3." },
-      { fr: "f′(x) = 4 × 3 × (3x + 1)³.", en: "f′(x) = 4 × 3 × (3x + 1)³." },
+      { fr: "f′(x) = 4 × 3 × (3x + 1)³ = 12(3x + 1)³.", en: "f′(x) = 4 × 3 × (3x + 1)³ = 12(3x + 1)³." },
     ],
     commonMistakes: [
       {
@@ -438,7 +438,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Calculez f′(x) et annulez-la.", en: "Compute f′(x) and set it to zero." },
       { fr: "f′(x) = 3x² − 3 = 3(x − 1)(x + 1).", en: "f′(x) = 3x² − 3 = 3(x − 1)(x + 1)." },
-      { fr: "f′ s'annule en −1 et 1 ; en x = 1, f′ change de − vers +.", en: "f′ is zero at −1 and 1; at x = 1, f′ changes from − to +." },
+      { fr: "f′ s'annule en −1 et 1 ; en x = 1, f′ change de − vers + : le minimum local est en x = 1.", en: "f′ is zero at −1 and 1; at x = 1, f′ changes from − to +: the local minimum is at x = 1." },
     ],
     commonMistakes: [
       {
@@ -529,7 +529,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "L'asymptote verticale correspond à un dénominateur nul.", en: "A vertical asymptote occurs where the denominator vanishes." },
       { fr: "Résolvez x + 1 = 0.", en: "Solve x + 1 = 0." },
-      { fr: "x = −1 (et le numérateur n'est pas nul en −1).", en: "x = −1 (the numerator is non-zero there)." },
+      { fr: "L'asymptote verticale est x = −1.", en: "The vertical asymptote is x = −1." },
     ],
     commonMistakes: [
       {
@@ -589,7 +589,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Chaque pas multiplie par 2.", en: "Each step multiplies by 2." },
       { fr: "uₙ = u₀ × 2ⁿ.", en: "uₙ = u₀ × 2ⁿ." },
-      { fr: "u₄ = 3 × 2⁴ = 3 × 16.", en: "u₄ = 3 × 2⁴ = 3 × 16." },
+      { fr: "u₄ = 3 × 2⁴ = 3 × 16 = 48.", en: "u₄ = 3 × 2⁴ = 3 × 16 = 48." },
     ],
     commonMistakes: [
       {
@@ -622,7 +622,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Calculez u₁₀ et u₉ séparément.", en: "Compute u₁₀ and u₉ separately." },
       { fr: "u₁₀ = 110 et u₉ = 90.", en: "u₁₀ = 110 and u₉ = 90." },
-      { fr: "Ou : uₙ − uₙ₋₁ = 2n.", en: "Or: uₙ − uₙ₋₁ = 2n." },
+      { fr: "u₁₀ − u₉ = 110 − 90 = 20.", en: "u₁₀ − u₉ = 110 − 90 = 20." },
     ],
     commonMistakes: [
       {
@@ -655,7 +655,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Observez le dénominateur quand n → ∞.", en: "Look at the denominator as n → ∞." },
       { fr: "n + 1 → +∞.", en: "n + 1 → +∞." },
-      { fr: "1 / (grande valeur) → 0.", en: "1 / (large value) → 0." },
+      { fr: "lim uₙ = 0.", en: "lim uₙ = 0." },
     ],
     commonMistakes: [
       {
@@ -822,7 +822,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Cherchez deux nombres dont la somme vaut $5$ et le produit $6$.", en: "Find two numbers with sum $5$ and product $6$." },
       { fr: "Le discriminant est $\\Delta = 25 - 24 = 1$.", en: "The discriminant is $\\Delta = 25 - 24 = 1$." },
-      { fr: "$x = \\dfrac{5 \\pm 1}{2}$.", en: "$x = \\dfrac{5 \\pm 1}{2}$." },
+      { fr: "$x = \\dfrac{5 \\pm 1}{2}$, donc $x = 2$ ou $x = 3$ : $[2, 3]$.", en: "$x = \\dfrac{5 \\pm 1}{2}$, so $x = 2$ or $x = 3$: $[2, 3]$." },
     ],
     commonMistakes: [
       {
@@ -859,7 +859,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Utilisez l'identité $|x+y| + |x-y| = 2\\max(|x|,|y|)$.", en: "Use the identity $|x+y| + |x-y| = 2\\max(|x|,|y|)$." },
       { fr: "Écrivez $[x] = x - \\{x\\}$ avec $0 \\leq \\{x\\} < 1$.", en: "Write $[x] = x - \\{x\\}$ with $0 \\leq \\{x\\} < 1$." },
-      { fr: "Alors $[x+y] - [x] - [y] = [\\{x\\} + \\{y\\}] \\in \\{0, 1\\}$.", en: "Then $[x+y] - [x] - [y] = [\\{x\\} + \\{y\\}] \\in \\{0, 1\\}$." },
+      { fr: "Solution : $|x|+|y| \\leq |x+y|+|x-y|$ et $[x]+[y] \\leq [x+y] \\leq [x]+[y]+1$.", en: "Solution: $|x|+|y| \\leq |x+y|+|x-y|$ and $[x]+[y] \\leq [x+y] \\leq [x]+[y]+1$." },
     ],
     proofSketch: {
       fr: "Par homogénéité, on suppose $|x| \\geq |y|$ : alors $x+y$ et $x-y$ ont le signe de $x$, donc $|x+y|+|x-y| = 2|x| \\geq |x|+|y|$. Pour la partie entière, poser $x=[x]+\\{x\\}$, $y=[y]+\\{y\\}$ avec $0\\leq\\{x\\},\\{y\\}<1$ : $[x+y]=[x]+[y]+[\\{x\\}+\\{y\\}]$, et $[\\{x\\}+\\{y\\}]\\in\\{0,1\\}$.",
@@ -912,7 +912,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Posez $t = \\sqrt{a-1} \\geq 0$, donc $a = t^2 + 1$.", en: "Let $t = \\sqrt{a-1} \\geq 0$, so $a = t^2 + 1$." },
       { fr: "L'expression devient $\\sqrt{(t+1)^2} + \\sqrt{(t-1)^2} = |t+1| + |t-1|$.", en: "The expression becomes $\\sqrt{(t+1)^2} + \\sqrt{(t-1)^2} = |t+1| + |t-1|$." },
-      { fr: "Le produit télescope : $\\prod_{k=1}^n \\frac{k+1}{k} = n+1$.", en: "The product telescopes: $\\prod_{k=1}^n \\frac{k+1}{k} = n+1$." },
+      { fr: "Solution : $2$ si $1\\leq a\\leq 2$, $2\\sqrt{a-1}$ si $a\\geq 2$ ; $A = 2^n$, $B = n+1$.", en: "Solution: $2$ if $1\\leq a\\leq 2$, $2\\sqrt{a-1}$ if $a\\geq 2$; $A = 2^n$, $B = n+1$." },
     ],
     proofSketch: {
       fr: "Si $\\sqrt{2}=p/q$ irréductible, alors $p^2=2q^2$, donc $p$ est pair, $p=2r$, puis $q^2=2r^2$ : $q$ est aussi pair, contradiction. Le nombre $0.3364\\ldots$ est périodique de période $3364$, donc $3364/9999$. Avec $t=\\sqrt{a-1}$, on obtient $|t+1|+|t-1|$ : vaut $2$ si $t\\leq1$ ($a\\leq2$) et $2t=2\\sqrt{a-1}$ si $a\\geq2$. Enfin $\\sum\\binom{n}{k}=(1+1)^n=2^n$ et $\\prod(1+1/k)=n+1$ par télescopage.",
@@ -971,7 +971,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "$x^2 < 2 \\iff -\\sqrt{2} < x < \\sqrt{2}$.", en: "$x^2 < 2 \\iff -\\sqrt{2} < x < \\sqrt{2}$." },
       { fr: "Les bornes de $A$ ne sont pas dans $A$ : $\\sup A$ et $\\inf A$ ne sont pas atteints.", en: "The bounds of $A$ are not in $A$: $\\sup A$ and $\\inf A$ are not attained." },
-      { fr: "Pour $C$, la suite est croissante : $\\min C = 0$ (atteint en $n=1$), $\\sup C = 1$ (non atteint).", en: "For $C$, the sequence increases: $\\min C = 0$ (at $n=1$), $\\sup C = 1$ (not attained)." },
+      { fr: "Solution : $\\sup A=\\sqrt2$, $\\inf A=-\\sqrt2$ (non atteints) ; $\\sup C=1$, $\\inf C=\\min C=0$, $\\max C$ n'existe pas.", en: "Solution: $\\sup A=\\sqrt2$, $\\inf A=-\\sqrt2$ (not attained); $\\sup C=1$, $\\inf C=\\min C=0$, no $\\max C$." },
     ],
     proofSketch: {
       fr: "$A =]-\\sqrt{2},\\sqrt{2}[$, donc $\\operatorname{Maj}(A)=[\\sqrt{2},+\\infty[$, $\\operatorname{Min}(A)=]-\\infty,-\\sqrt{2}]$, $\\sup A=\\sqrt{2}$, $\\inf A=-\\sqrt{2}$, pas de $\\max$ ni de $\\min$. Pour $C$, $\\operatorname{Maj}(C)=[1,+\\infty[$, $\\operatorname{Min}(C)=]-\\infty,0]$, $\\sup C=1$, $\\inf C=0=\\min C$, pas de $\\max$.",
@@ -1000,7 +1000,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Pour tout $x,y\\in A$ : $x \\leq \\sup A$ et $y \\geq \\inf A$, donc $|x-y| \\leq \\sup A - \\inf A$.", en: "For all $x,y\\in A$: $x \\leq \\sup A$ and $y \\geq \\inf A$, so $|x-y| \\leq \\sup A - \\inf A$." },
       { fr: "Pour l'inégalité inverse, utilisez la caractérisation $\\varepsilon$ : choisissez $x$ près de $\\sup A$ et $y$ près de $\\inf A$.", en: "For the reverse inequality, use the $\\varepsilon$ characterization: pick $x$ near $\\sup A$ and $y$ near $\\inf A$." },
-      { fr: "Cas-test : $A = [-1, 3]$ donne $\\sup B = 4$.", en: "Test case: $A = [-1, 3]$ gives $\\sup B = 4$." },
+      { fr: "Solution : $\\sup B = \\sup A - \\inf A$ (pour $A=[-1,3]$, $\\sup B = 4$).", en: "Solution: $\\sup B = \\sup A - \\inf A$ (for $A=[-1,3]$, $\\sup B = 4$)." },
     ],
     proofSketch: {
       fr: "$\\inf A \\leq x,y \\leq \\sup A$ implique $|x-y| \\leq \\sup A - \\inf A$, donc $\\sup B \\leq \\sup A - \\inf A$. Réciproquement, pour $\\varepsilon>0$, il existe $x\\in A$ avec $x > \\sup A - \\varepsilon/2$ et $y\\in A$ avec $y < \\inf A + \\varepsilon/2$ : alors $x-y > \\sup A - \\inf A - \\varepsilon$, d'où $\\sup B \\geq \\sup A - \\inf A$.",
@@ -1034,7 +1034,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Procédez par double inclusion pour les majorants.", en: "Proceed by double inclusion on the sets of upper bounds." },
       { fr: "Pour $A+B$, utilisez $\\varepsilon$ : $x > \\sup A - \\varepsilon/2$ et $y > \\sup B - \\varepsilon/2$.", en: "For $A+B$, use $\\varepsilon$: $x > \\sup A - \\varepsilon/2$ and $y > \\sup B - \\varepsilon/2$." },
-      { fr: "$z \\in -A \\iff -z \\in A$, donc $z \\leq -\\inf A$.", en: "$z \\in -A \\iff -z \\in A$, so $z \\leq -\\inf A$." },
+      { fr: "Solution : $\\sup(A\\cup B)=\\max(\\sup A,\\sup B)$, $\\sup(A+B)=\\sup A+\\sup B$, $\\sup(-A)=-\\inf A$.", en: "Solution: $\\sup(A\\cup B)=\\max(\\sup A,\\sup B)$, $\\sup(A+B)=\\sup A+\\sup B$, $\\sup(-A)=-\\inf A$." },
     ],
     proofSketch: {
       fr: "Une borne supérieure est le plus petit majorant. Pour $A\\cup B$, les majorants sont l'intersection des majorants de $A$ et $B$, d'où le max. Pour $A+B$, $x+y \\leq \\sup A + \\sup B$ donne $\\leq$, et l'approximation $\\varepsilon$ donne l'autre sens. Pour $-A$, $z\\in -A \\iff -z\\in A \\iff -z \\geq \\inf A \\iff z \\leq -\\inf A$.",
@@ -1062,7 +1062,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "$A$ est la trace de $]-\\sqrt{2},\\sqrt{2}[$ sur $\\mathbb{Q}$.", en: "$A$ is the trace of $]-\\sqrt{2},\\sqrt{2}[$ on $\\mathbb{Q}$." },
       { fr: "$\\mathbb{Q}$ est dense dans $\\mathbb{R}$ : tout réel $r<\\sqrt{2}$ est dépassé par un rationnel de $A$.", en: "$\\mathbb{Q}$ is dense in $\\mathbb{R}$: any real $r<\\sqrt{2}$ is exceeded by a rational in $A$." },
-      { fr: "Le supremum n'appartient pas à $A$ car $\\sqrt{2} \\notin \\mathbb{Q}$.", en: "The supremum is not in $A$ because $\\sqrt{2} \\notin \\mathbb{Q}$." },
+      { fr: "Solution : $\\sup A = \\sqrt{2}$ (non atteint, car $\\sqrt2 \\notin \\mathbb{Q}$).", en: "Solution: $\\sup A = \\sqrt{2}$ (not attained, since $\\sqrt2 \\notin \\mathbb{Q}$)." },
     ],
     commonMistakes: [
       {
@@ -1100,7 +1100,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Prenez le logarithme : $n\\ln(1+1/n)$.", en: "Take the logarithm: $n\\ln(1+1/n)$." },
       { fr: "$\\ln(1+u) \\sim u$ quand $u \\to 0$, donc $n\\ln(1+1/n) \\to 1$.", en: "$\\ln(1+u) \\sim u$ as $u \\to 0$, so $n\\ln(1+1/n) \\to 1$." },
-      { fr: "La limite est donc $e^1$.", en: "Hence the limit is $e^1$." },
+      { fr: "Solution : $\\lim_{n\\to+\\infty}(1+1/n)^n = e$.", en: "Solution: $\\lim_{n\\to+\\infty}(1+1/n)^n = e$." },
     ],
     commonMistakes: [
       {
@@ -1128,7 +1128,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Factorisez : $\\tan x - \\sin x = \\sin x\\left(\\dfrac{1}{\\cos x} - 1\\right)$.", en: "Factor: $\\tan x - \\sin x = \\sin x\\left(\\dfrac{1}{\\cos x} - 1\\right)$." },
       { fr: "$\\dfrac{1-\\cos x}{\\cos x} \\sim \\dfrac{x^2}{2}$ et $\\sin x \\sim x$.", en: "$\\dfrac{1-\\cos x}{\\cos x} \\sim \\dfrac{x^2}{2}$ and $\\sin x \\sim x$." },
-      { fr: "Le quotient tend donc vers $1 \\cdot \\dfrac{1}{2}$.", en: "The quotient tends to $1 \\cdot \\dfrac{1}{2}$." },
+      { fr: "Solution : $\\lim_{x\\to0} \\dfrac{\\tan x - \\sin x}{x^3} = \\dfrac{1}{2}$.", en: "Solution: $\\lim_{x\\to0} \\dfrac{\\tan x - \\sin x}{x^3} = \\dfrac{1}{2}$." },
     ],
     commonMistakes: [
       {
@@ -1166,7 +1166,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Appliquez $(uv)' = u'v + uv'$.", en: "Apply $(uv)' = u'v + uv'$." },
       { fr: "$u=x^2 \\Rightarrow u'=2x$ ; $v=\\sin x \\Rightarrow v'=\\cos x$.", en: "$u=x^2 \\Rightarrow u'=2x$ ; $v=\\sin x \\Rightarrow v'=\\cos x$." },
-      { fr: "Additionnez $2x\\sin x$ et $x^2\\cos x$.", en: "Add $2x\\sin x$ and $x^2\\cos x$." },
+      { fr: "Solution : $f'(x) = 2x\\sin x + x^2\\cos x$.", en: "Solution: $f'(x) = 2x\\sin x + x^2\\cos x$." },
     ],
     commonMistakes: [
       {
@@ -1232,7 +1232,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Effectuez la division euclidienne de $2x^2+1$ par $x-1$.", en: "Perform polynomial division of $2x^2+1$ by $x-1$." },
       { fr: "$2x^2+1 = (x-1)(2x+2) + 3$.", en: "$2x^2+1 = (x-1)(2x+2) + 3$." },
-      { fr: "Le reste $\\dfrac{3}{x-1} \\to 0$.", en: "The remainder $\\dfrac{3}{x-1} \\to 0$." },
+      { fr: "Solution : $f(x) = 2x+2+\\dfrac{3}{x-1}$, donc l'asymptote oblique est $y = 2x+2$.", en: "Solution: $f(x) = 2x+2+\\dfrac{3}{x-1}$, so the oblique asymptote is $y = 2x+2$." },
     ],
     commonMistakes: [
       {
@@ -1268,7 +1268,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Calculez $f''(x)$.", en: "Compute $f''(x)$." },
       { fr: "$f'(x) = (1-x)e^{-x}$ puis $f''(x) = (x-2)e^{-x}$.", en: "$f'(x) = (1-x)e^{-x}$, then $f''(x) = (x-2)e^{-x}$." },
-      { fr: "$e^{-x}>0$ donc $f''$ s'annule et change de signe en $x=2$.", en: "$e^{-x}>0$, so $f''$ vanishes and changes sign at $x=2$." },
+      { fr: "Solution : $f''(x) = (x-2)e^{-x}$, donc le point d'inflexion est en $x = 2$.", en: "Solution: $f''(x) = (x-2)e^{-x}$, so the inflection point is at $x = 2$." },
     ],
     commonMistakes: [
       {
@@ -1299,7 +1299,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Étudiez la monotonie de chaque suite ($u_{n+1}-u_n$).", en: "Study the monotonicity of each sequence ($u_{n+1}-u_n$)." },
       { fr: "$\\dfrac{3n+1}{2n+1} = \\dfrac{3}{2} - \\dfrac{1}{2(2n+1)}$ : la suite est croissante vers $3/2$.", en: "$\\dfrac{3n+1}{2n+1} = \\dfrac{3}{2} - \\dfrac{1}{2(2n+1)}$: the sequence increases to $3/2$." },
-      { fr: "Un extremum existe seulement si la borne est atteinte pour un $n$.", en: "An extremum exists only if the bound is attained at some $n$." },
+      { fr: "Solution : $\\sup A=\\frac32$, $\\inf A=\\min A=1$ ; $\\sup B=\\max B=2$, $\\inf B=0$ ; $\\sup C=\\max C=1$, $\\inf C=0$ ; $\\sup D=\\max D=-1$, $\\inf D=-2$ ; $\\max A$, $\\min B$, $\\min C$, $\\min D$ n'existent pas.", en: "Solution: $\\sup A=\\frac32$, $\\inf A=\\min A=1$; $\\sup B=\\max B=2$, $\\inf B=0$; $\\sup C=\\max C=1$, $\\inf C=0$; $\\sup D=\\max D=-1$, $\\inf D=-2$; $\\max A$, $\\min B$, $\\min C$, $\\min D$ do not exist." },
     ],
     proofSketch: {
       fr: "$A$ croît de $1$ (atteint en $n=0$) vers $3/2$ : $\\inf A=\\min A=1$, $\\sup A=3/2$, pas de max. $B$ décroît de $2$ (atteint en $n=1$) vers $0$ : $\\sup B=\\max B=2$, $\\inf B=0$, pas de min. $C$ décroît de $1$ (atteint en $n=0$) vers $0$ : $\\sup C=\\max C=1$, $\\inf C=0$, pas de min. $D$ décroît de $-1$ (atteint en $n=1$) vers $-2$ : $\\sup D=\\max D=-1$, $\\inf D=-2$, pas de min.",
@@ -1335,7 +1335,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Si $u_n \\to \\ell > 0$, passez à la limite dans la récurrence.", en: "If $u_n \\to \\ell > 0$, take limits in the recurrence." },
       { fr: "$\\ell = \\dfrac{1}{2}\\left(\\ell + \\dfrac{2}{\\ell}\\right)$.", en: "$\\ell = \\dfrac{1}{2}\\left(\\ell + \\dfrac{2}{\\ell}\\right)$." },
-      { fr: "Donc $\\ell^2 = 2$ et $\\ell > 0$.", en: "So $\\ell^2 = 2$ and $\\ell > 0$." },
+      { fr: "Solution : $\\ell^2 = 2$ et $\\ell > 0$, donc la limite est $\\sqrt{2}$.", en: "Solution: $\\ell^2 = 2$ and $\\ell > 0$, so the limit is $\\sqrt{2}$." },
     ],
     commonMistakes: [
       {
@@ -1414,7 +1414,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Posez $u = x^2 + 1$, donc $du = 2x\\,dx$.", en: "Let $u = x^2 + 1$, so $du = 2x\\,dx$." },
       { fr: "L'intégrale devient $\\dfrac{1}{2}\\int u^{1/2}\\,du$.", en: "The integral becomes $\\dfrac{1}{2}\\int u^{1/2}\\,du$." },
-      { fr: "$\\dfrac{1}{2}\\cdot\\dfrac{2}{3}u^{3/2} = \\dfrac{1}{3}u^{3/2}$.", en: "$\\dfrac{1}{2}\\cdot\\dfrac{2}{3}u^{3/2} = \\dfrac{1}{3}u^{3/2}$." },
+      { fr: "Solution : $\\int x\\sqrt{x^2+1}\\,dx = \\dfrac{1}{3}(x^2+1)^{3/2} + C$.", en: "Solution: $\\int x\\sqrt{x^2+1}\\,dx = \\dfrac{1}{3}(x^2+1)^{3/2} + C$." },
     ],
     commonMistakes: [
       {
@@ -1450,7 +1450,7 @@ export const EXERCISES: Exercise[] = [
     hints: [
       { fr: "Intégrez par parties avec $u=x$, $dv=e^x dx$.", en: "Integrate by parts with $u=x$, $dv=e^x dx$." },
       { fr: "$\\int x e^x dx = (x-1)e^x$.", en: "$\\int x e^x dx = (x-1)e^x$." },
-      { fr: "Évaluez : $0 - (-1) = 1$.", en: "Evaluate: $0 - (-1) = 1$." },
+      { fr: "Solution : $\\int_0^1 x e^x\\,dx = [(x-1)e^x]_0^1 = 0 - (-1) = 1$.", en: "Solution: $\\int_0^1 x e^x\\,dx = [(x-1)e^x]_0^1 = 0 - (-1) = 1$." },
     ],
     commonMistakes: [
       {

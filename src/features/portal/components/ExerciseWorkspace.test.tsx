@@ -48,6 +48,21 @@ describe("ExerciseWorkspace", () => {
     });
   });
 
+  it("points to the next hint instead of revealing the expected answer on a mistake", async () => {
+    const user = userEvent.setup();
+    renderWorkspace();
+    await user.type(screen.getByRole("textbox", { name: "Votre réponse" }), "1");
+    await user.click(screen.getByRole("button", { name: "Valider" }));
+
+    expect(screen.getByText(/Facteur 3 oublié/)).toBeInTheDocument();
+    expect(screen.queryByText(/Réponse attendue/)).not.toBeInTheDocument();
+    expect(screen.queryByText("Réponse attendue : 3")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Consulter l'indice 1" }));
+    expect(screen.getByText(/sin\(u\)\/u/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Consulter l'indice 2" })).toBeInTheDocument();
+  });
+
   it("classifies a common mistake and offers the tutor explanation action", async () => {
     const user = userEvent.setup();
     vi.stubGlobal(

@@ -51,6 +51,16 @@ describe("exercise catalogue", () => {
     }
   });
 
+  it("states the solution clearly in the last hint of every exercise", () => {
+    for (const exercise of EXERCISES) {
+      expect(exercise.hints[2].fr.length).toBeGreaterThan(10);
+      expect(exercise.hints[2].en.length).toBeGreaterThan(10);
+    }
+    expect(EXERCISE_BY_ID["derivation-05"].hints[2].fr).toContain(
+      "f'(x) = 2x\\sin x + x^2\\cos x",
+    );
+  });
+
   it("includes the exercises from docs/exercises.md", () => {
     expect(EXERCISE_BY_ID["reels-05"]).toBeDefined(); // quadratic
     expect(EXERCISE_BY_ID["derivation-05"]).toBeDefined(); // x^2 sin x

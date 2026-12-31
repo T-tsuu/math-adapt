@@ -26,9 +26,9 @@ const LABELS = {
     next: "Exercice suivant",
     correct: "Exact",
     incorrect: "À corriger",
-    expected: "Réponse attendue",
+    nextHint: "Consulter l'indice",
+    allHints: "Tous les indices ont été affichés — demandez au tuteur.",
     syntax: "Syntaxe",
-    allHints: "Tous les indices ont été affichés",
     keySteps: "Étapes clés de la démonstration",
     proofDone: "Démonstration validée",
     proofIntro:
@@ -43,9 +43,9 @@ const LABELS = {
     next: "Next exercise",
     correct: "Correct",
     incorrect: "Needs work",
-    expected: "Expected answer",
+    nextHint: "Check hint",
+    allHints: "All hints revealed — ask the tutor.",
     syntax: "Syntax",
-    allHints: "All hints revealed",
     keySteps: "Key steps of the proof",
     proofDone: "Proof validated",
     proofIntro:
@@ -58,11 +58,15 @@ function Feedback({
   t,
   language,
   nextHref,
+  hintAction,
+  hintMessage,
 }: {
   result: CheckResult;
   t: (typeof LABELS)["fr"];
   language: "fr" | "en";
   nextHref: string;
+  hintAction?: { number: number; onClick: () => void };
+  hintMessage?: string;
 }) {
   return (
     <div
@@ -104,11 +108,20 @@ function Feedback({
         text={result.message[language]}
         className="mt-2 text-[13px] leading-relaxed text-ink"
       />
-      {result.expected && result.status !== "correct" && (
-        <p className="mt-2 font-mono text-[11px] text-ink-soft">
-          {t.expected} :{" "}
-          <MathText text={result.expected} as="span" className="text-ink" />
-        </p>
+      {result.status === "incorrect" && hintAction && (
+        <div className="mt-3">
+          <button
+            type="button"
+            onClick={hintAction.onClick}
+            className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/12 px-3 py-1.5 text-[11px] font-semibold text-ink transition-colors duration-300 hover:border-terracotta/50 hover:bg-terracotta/12"
+          >
+            <Lightbulb className="h-3.5 w-3.5 text-gold" />
+            {t.nextHint} {hintAction.number}
+          </button>
+        </div>
+      )}
+      {result.status === "incorrect" && !hintAction && hintMessage && (
+        <p className="mt-3 text-[11px] text-ink-soft">{hintMessage}</p>
       )}
       {result.status === "correct" && (
         <Link
@@ -299,6 +312,18 @@ export function ExerciseWorkspace({ exercise }: { exercise: Exercise }) {
                           t={t}
                           language={language}
                           nextHref={nextHref}
+                          hintAction={
+                            cpResult.status === "incorrect" && shown < inputs.length
+                              ? {
+                                  number: shown + 1,
+                                  onClick: () =>
+                                    setCpHints((prev) => ({
+                                      ...prev,
+                                      [checkpoint.id]: shown + 1,
+                                    })),
+                                }
+                              : undefined
+                          }
                         />
                       )}
                       {shown > 0 && (
@@ -378,6 +403,15 @@ export function ExerciseWorkspace({ exercise }: { exercise: Exercise }) {
                   t={t}
                   language={language}
                   nextHref={nextHref}
+                  hintAction={
+                    result.status === "incorrect" && hintsShown < 3
+                      ? {
+                          number: hintsShown + 1,
+                          onClick: () => setHintsShown((count) => Math.min(3, count + 1)),
+                        }
+                      : undefined
+                  }
+                  hintMessage={t.allHints}
                 />
               )}
             </>
