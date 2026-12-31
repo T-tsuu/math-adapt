@@ -29,7 +29,9 @@ describe("layout navigation mapping", () => {
     expect(screen.getByRole("link", { name: /Tableau de bord/ })).toBeInTheDocument();
     expect(container.querySelector(".cursor-ring")).not.toBeInTheDocument();
     expect(document.documentElement.classList.contains("has-custom-cursor")).toBe(false);
+    expect(document.documentElement.classList.contains("has-portal-cursor")).toBe(true);
     unmount();
+    expect(document.documentElement.classList.contains("has-portal-cursor")).toBe(false);
   });
 
   it("restores the normal cursor when leaving the marketing layout", () => {

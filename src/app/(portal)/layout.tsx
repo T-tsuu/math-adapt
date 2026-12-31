@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { PortalCursor } from "@/components/PortalCursor";
 import { PortalSidebar } from "@/features/portal/components/PortalSidebar";
 import { ProgressProvider } from "@/features/portal/components/ProgressProvider";
 
@@ -10,6 +11,7 @@ export default function PortalLayout({
 }) {
   return (
     <ProgressProvider>
+      <PortalCursor />
       <Suspense fallback={<div className="hidden lg:block lg:w-[280px]" />}>
         <PortalSidebar />
       </Suspense>
