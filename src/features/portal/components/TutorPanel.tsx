@@ -118,7 +118,7 @@ export function TutorPanel({
   return (
     <div
       className={cn(
-        "glass flex max-h-[calc(100svh-4rem)] flex-col rounded-[26px] p-5",
+        "glass flex max-h-[calc(100svh-2rem)] flex-col rounded-[26px] p-5 xl:h-[calc(100svh-2rem)]",
         className,
       )}
     >
