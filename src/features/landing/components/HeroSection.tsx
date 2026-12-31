@@ -51,6 +51,7 @@ export function HeroSection() {
           duration: 1.2,
           delay: 0.28,
           ease: "power3.out",
+          clearProps: "opacity",
         });
       });
 
@@ -221,7 +222,7 @@ export function HeroSection() {
             onPointerMove={onCardPointerMove}
             onPointerLeave={onCardPointerLeave}
             data-cursor={language === "fr" ? "Résoudre" : "Solve"}
-            className="glass-opaque iso-tilt floating-shadow relative w-[min(100%,420px)] rounded-[30px] p-6 sm:p-8 will-change-transform"
+            className="glass-solid iso-tilt floating-shadow relative w-[min(100%,420px)] rounded-[30px] p-6 sm:p-8 will-change-transform"
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-[10px] tracking-[0.18em] text-ink-soft">
@@ -256,7 +257,7 @@ export function HeroSection() {
           <div
             ref={badgeRef}
             aria-hidden="true"
-            className="glass-opaque absolute -top-2 -right-1 hidden rounded-2xl px-4 py-3 sm:block will-change-transform"
+            className="glass-solid absolute -top-2 -right-1 hidden rounded-2xl px-4 py-3 sm:block will-change-transform"
           >
             <p className="font-mono text-[9px] tracking-[0.16em] text-ink-soft">PROGRESSION</p>
             <p className="font-display text-2xl text-ink">72%</p>
@@ -265,7 +266,7 @@ export function HeroSection() {
           <div
             ref={chipRef}
             aria-hidden="true"
-            className="glass-opaque absolute -bottom-1 -left-3 hidden rounded-2xl p-3 sm:block will-change-transform"
+            className="glass-solid absolute -bottom-1 -left-3 hidden rounded-2xl p-3 sm:block will-change-transform"
           >
             <Image
               src="/media/curve.svg"
