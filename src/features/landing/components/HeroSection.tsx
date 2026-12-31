@@ -31,6 +31,7 @@ export function HeroSection() {
     if (reducedMotion || !rootRef.current) return;
 
     let unsubscribe: (() => void) | undefined;
+    const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
       // Entrance starts after the first-visit preloader lifts the curtain.
       unsubscribe = onPreloaderDone(() => {
@@ -80,17 +81,19 @@ export function HeroSection() {
         ease: "sine.inOut",
       });
 
-      // Scroll parallax: background drifts slower than foreground.
-      gsap.to(orbitRef.current, {
-        y: 180,
-        rotate: 16,
-        ease: "none",
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
+      // Scroll parallax on tablet/desktop only; on phones the orbit stays tucked away.
+      mm.add("(min-width: 640px)", () => {
+        gsap.to(orbitRef.current, {
+          y: 180,
+          rotate: 16,
+          ease: "none",
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
       });
       gsap.to(copyRef.current, {
         y: -70,
@@ -107,6 +110,7 @@ export function HeroSection() {
 
     return () => {
       unsubscribe?.();
+      mm.revert();
       ctx.revert();
     };
   }, [reducedMotion]);
@@ -154,7 +158,7 @@ export function HeroSection() {
       <div
         ref={orbitRef}
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-12%] h-[760px] w-[760px] opacity-80 will-change-transform"
+        className="pointer-events-none absolute -top-24 right-[-12%] h-[760px] w-[760px] opacity-80 will-change-transform max-sm:top-auto max-sm:-bottom-20 max-sm:-right-40 max-sm:h-[420px] max-sm:w-[420px] max-sm:opacity-30"
       >
         <Image
           src="/media/orbit.svg"
@@ -165,7 +169,11 @@ export function HeroSection() {
           className="h-full w-full object-contain"
         />
       </div>
-
+      {/* Phone-only cream scrim keeps headline crisp even where the orbit overlaps. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-cream-1/70 backdrop-blur-[2px] sm:hidden"
+      />
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-5 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
         <div ref={copyRef} className="will-change-transform">
           {SHOW_HERO_EYEBROW && (

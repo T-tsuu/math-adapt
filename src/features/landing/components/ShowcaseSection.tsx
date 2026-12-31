@@ -34,6 +34,7 @@ export function ShowcaseSection() {
   useEffect(() => {
     if (reducedMotion || !rootRef.current) return;
 
+    const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
       gsap.from("[data-showcase-in]", {
         y: 56,
@@ -49,29 +50,35 @@ export function ShowcaseSection() {
         },
       });
 
-      gsap.to(mediaOneRef.current, {
-        y: -70,
-        ease: "none",
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-      gsap.to(mediaTwoRef.current, {
-        y: 70,
-        ease: "none",
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
+      // Parallax only on sm+; phones use a tidy static two-card row.
+      mm.add("(min-width: 640px)", () => {
+        gsap.to(mediaOneRef.current, {
+          y: -70,
+          ease: "none",
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+        gsap.to(mediaTwoRef.current, {
+          y: 70,
+          ease: "none",
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
       });
     }, rootRef);
 
-    return () => ctx.revert();
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
   }, [reducedMotion]);
 
   useEffect(() => {
@@ -93,7 +100,7 @@ export function ShowcaseSection() {
   }, [activeTab, reducedMotion]);
 
   const onMediaMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (reducedMotion || !mediaOneRef.current) return;
+    if (reducedMotion || window.innerWidth < 640 || !mediaOneRef.current) return;
     const rect = mediaOneRef.current.getBoundingClientRect();
     const { rotateX, rotateY } = getPointerTilt(
       event.clientX - rect.left,
@@ -247,15 +254,15 @@ export function ShowcaseSection() {
           </div>
 
           {/* Floating media showcase */}
-          <div className="iso-stage relative min-h-[420px]">
+          <div className="iso-stage relative min-h-[420px] max-sm:flex max-sm:min-h-0 max-sm:items-start max-sm:gap-3">
             <div
               ref={mediaOneRef}
               onPointerMove={onMediaMove}
               onPointerLeave={onMediaLeave}
               data-cursor={t.cursor}
-              className="absolute top-0 right-0 w-[78%] will-change-transform"
+              className="absolute top-0 right-0 w-[78%] will-change-transform max-sm:static max-sm:w-1/2"
             >
-              <div className="glass iso-tilt floating-shadow rounded-[26px] p-3">
+              <div className="glass iso-tilt floating-shadow rounded-[26px] p-3 max-sm:transform-none">
                 <Image
                   src="/media/curve.svg"
                   alt={
@@ -273,7 +280,7 @@ export function ShowcaseSection() {
             <div
               ref={mediaTwoRef}
               data-showcase-in
-              className="glass floating-shadow absolute bottom-0 left-0 w-[52%] rounded-[22px] p-2.5 will-change-transform"
+              className="glass floating-shadow absolute bottom-0 left-0 w-[52%] rounded-[22px] p-2.5 will-change-transform max-sm:static max-sm:w-1/2"
             >
               <Image
                 src="/media/formulas.svg"

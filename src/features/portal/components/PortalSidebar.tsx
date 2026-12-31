@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -46,6 +46,14 @@ export function PortalSidebar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const t = LABELS[language];
 
+  // The portal layout persists across navigations: always close the drawer on route change.
+  useEffect(() => {
+    const timer = window.setTimeout(() => setMobileOpen(false), 0);
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
+
+  const closeDrawer = () => setMobileOpen(false);
+
   const primaryLinks = [
     { href: "/dashboard", label: t.dashboard, icon: LayoutDashboard },
     { href: "/dashboard/exercises", label: t.exercises, icon: BookOpen },
@@ -60,7 +68,12 @@ export function PortalSidebar() {
   const renderNav = (showClose: boolean) => (
     <div className="glass-opaque flex h-full flex-col rounded-[26px] p-4">
       <div className="flex items-center justify-between px-2 py-2">
-        <Link href="/" transitionTypes={["nav-back"]} className="flex items-center gap-2.5">
+        <Link
+          href="/"
+          transitionTypes={["nav-back"]}
+          onClick={closeDrawer}
+          className="flex items-center gap-2.5"
+        >
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-cream-0">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
               <path
@@ -99,6 +112,7 @@ export function PortalSidebar() {
             key={href}
             href={href}
             transitionTypes={["nav-forward"]}
+            onClick={closeDrawer}
             data-active={isActive(href)}
             className={cn(
               "flex items-center gap-3 rounded-2xl px-3.5 py-3 text-[13px] font-semibold transition-all duration-300",
@@ -181,6 +195,7 @@ export function PortalSidebar() {
           <Link
             href="/"
             transitionTypes={["nav-back"]}
+            onClick={closeDrawer}
             className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-2 text-[11px] font-semibold text-ink-soft hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -201,6 +216,7 @@ export function PortalSidebar() {
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
+          aria-expanded={mobileOpen}
           aria-label="Ouvrir le menu"
           className="rounded-full p-1.5 text-ink"
         >

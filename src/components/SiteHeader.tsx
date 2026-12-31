@@ -96,9 +96,10 @@ export function SiteHeader() {
             href="/dashboard"
             transitionTypes={["nav-forward"]}
             data-cursor={t.cursor}
-            className="group inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[12px] font-semibold text-cream-0 shadow-sm hover:bg-terracotta-deep sm:px-5 sm:py-2.5"
+            aria-label={t.cta}
+            className="group inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[12px] font-semibold text-cream-0 shadow-sm hover:bg-terracotta-deep max-sm:h-9 max-sm:w-9 max-sm:justify-center max-sm:p-0 sm:px-5 sm:py-2.5"
           >
-            {t.cta}
+            <span className="max-sm:hidden">{t.cta}</span>
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>

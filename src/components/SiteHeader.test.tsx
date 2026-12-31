@@ -33,6 +33,13 @@ describe("SiteHeader", () => {
     expect(screen.getByRole("link", { name: /Open portal/ })).toBeInTheDocument();
   });
 
+  it("collapses the portal CTA to the arrow only on phones", () => {
+    renderHeader();
+    const cta = screen.getByRole("link", { name: "Ouvrir le portail" });
+    expect(cta).toHaveAttribute("aria-label", "Ouvrir le portail");
+    expect(cta.querySelector("span.max-sm\\:hidden")).toHaveTextContent("Ouvrir le portail");
+  });
+
   it("allows switching back to French", async () => {
     const user = userEvent.setup();
     renderHeader();

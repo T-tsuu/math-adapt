@@ -131,9 +131,12 @@ export function DashboardOverview() {
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <div>
             <Badge variant="accent">{t.continue}</Badge>
+            <p className="mt-4 font-display text-2xl text-ink sm:hidden">
+              {recommended.topic[language]}
+            </p>
             <MathText
               text={recommended.prompt[language]}
-              className="mt-4 font-display text-2xl text-ink sm:text-3xl"
+              className="mt-4 hidden font-display text-2xl text-ink sm:block sm:text-3xl"
             />
             <p className="mt-2 font-mono text-[10px] tracking-wider text-ink-soft">
               {CHAPTERS.find((c) => c.slug === recommended.chapter)?.name[language]} ·{" "}

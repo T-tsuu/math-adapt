@@ -68,6 +68,16 @@ describe("PortalSidebar", () => {
     expect(screen.queryByRole("button", { name: "Fermer le menu" })).not.toBeInTheDocument();
   });
 
+  it("closes the mobile drawer when navigating to another portal page", async () => {
+    const user = userEvent.setup();
+    renderSidebar();
+    await user.click(screen.getByRole("button", { name: "Ouvrir le menu" }));
+    expect(screen.getByRole("button", { name: "Fermer le menu" })).toBeInTheDocument();
+
+    await user.click(screen.getAllByRole("link", { name: /Exercices/ })[0]);
+    expect(screen.queryByRole("button", { name: "Fermer le menu" })).not.toBeInTheDocument();
+  });
+
   it("does not render the landing page's top navigation links", () => {
     renderSidebar();
     expect(screen.queryByRole("link", { name: "Méthode" })).not.toBeInTheDocument();

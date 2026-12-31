@@ -17,6 +17,7 @@ vi.mock("gsap", () => {
   return {
     default: {
       timeline,
+      matchMedia: vi.fn(() => ({ add: vi.fn(), revert: vi.fn() })),
       registerPlugin: vi.fn(),
       context: vi.fn((fn: () => void) => {
         fn();

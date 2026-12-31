@@ -73,9 +73,12 @@ export function ChapterView({ chapter }: { chapter: Chapter }) {
                     </Badge>
                   )}
                 </div>
+                <p className="mt-3 font-display text-xl text-ink sm:hidden">
+                  {language === "fr" ? "Exercice" : "Exercise"} {exercise.index}
+                </p>
                 <MathText
                   text={exercise.prompt[language]}
-                  className="mt-3 font-display text-xl text-ink"
+                  className="mt-3 hidden font-display text-xl text-ink sm:block"
                 />
                 <p className="mt-1 font-mono text-[10px] text-ink-soft">
                   {exercise.topic[language]}
