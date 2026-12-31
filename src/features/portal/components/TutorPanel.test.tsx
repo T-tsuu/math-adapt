@@ -52,8 +52,8 @@ describe("TutorPanel", () => {
       </LanguageProvider>,
     );
     const card = container.firstElementChild as HTMLElement;
-    expect(card.className).toContain("max-h-[calc(100svh-2rem)]");
-    expect(card.className).toContain("xl:h-[calc(100svh-2rem)]");
+    expect(card.className).toContain("max-h-[calc(100svh-4rem)]");
+    expect(card.className).toContain("xl:h-[calc(100svh-4rem)]");
     expect(card.className).not.toContain("h-full");
   });
 

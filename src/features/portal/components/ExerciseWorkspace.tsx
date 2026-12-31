@@ -464,7 +464,7 @@ export function ExerciseWorkspace({ exercise }: { exercise: Exercise }) {
         )}
       </div>
 
-      <div className="xl:-mt-10 xl:sticky xl:top-4 xl:self-start">
+      <div className="xl:sticky xl:top-4 xl:self-start">
         <TutorPanel
           exerciseId={exercise.id}
           category={tutorCategory}
