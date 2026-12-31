@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ChapterView } from "@/features/portal/components/ChapterView";
+import { PortalPage } from "@/features/portal/components/PortalPage";
 import { CHAPTER_BY_SLUG, CHAPTERS } from "@/features/portal/constants/exercises";
 import type { ChapterSlug } from "@/features/portal/types/exercise";
 
@@ -18,14 +20,28 @@ export async function generateMetadata({
   return { title: chapter ? `${chapter.name.fr} — MathAdapt` : "Chapitre — MathAdapt" };
 }
 
-export default async function ChapterPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+async function ChapterContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const chapter = CHAPTER_BY_SLUG[slug as ChapterSlug];
   if (!chapter) notFound();
 
   return <ChapterView chapter={chapter} />;
+}
+
+export default function ChapterPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <PortalPage>
+          <div className="h-48 animate-pulse rounded-[26px] bg-cream-0/70" />
+        </PortalPage>
+      }
+    >
+      <ChapterContent params={params} />
+    </Suspense>
+  );
 }

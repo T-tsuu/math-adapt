@@ -1,12 +1,14 @@
 "use client";
 
-import { createContext, useCallback, useEffect, useState } from "react";
+import { createContext, useCallback, useSyncExternalStore } from "react";
 import {
   applyAttempt,
   clearProgress,
   EMPTY_PROGRESS,
-  loadProgress,
-  saveProgress,
+  getProgressSnapshot,
+  getServerProgressSnapshot,
+  setProgressState,
+  subscribeProgress,
   type Attempt,
   type ProgressState,
 } from "../lib/progress";
@@ -20,25 +22,21 @@ export interface ProgressContextValue {
 export const ProgressContext = createContext<ProgressContextValue | null>(null);
 
 export function ProgressProvider({ children }: { children: React.ReactNode }) {
-  const [progress, setProgress] = useState<ProgressState>(EMPTY_PROGRESS);
-
-  useEffect(() => {
-    // Defer hydration one tick to avoid a synchronous setState in the effect body.
-    const timer = window.setTimeout(() => setProgress(loadProgress()), 0);
-    return () => window.clearTimeout(timer);
-  }, []);
+  // useSyncExternalStore guarantees the first client render uses the server snapshot,
+  // avoiding hydration mismatches when localStorage already contains progress.
+  const progress = useSyncExternalStore(
+    subscribeProgress,
+    getProgressSnapshot,
+    getServerProgressSnapshot,
+  );
 
   const recordAttempt = useCallback((attempt: Omit<Attempt, "at">) => {
-    setProgress((previous) => {
-      const next = applyAttempt(previous, attempt);
-      saveProgress(next);
-      return next;
-    });
+    setProgressState(applyAttempt(getProgressSnapshot(), attempt));
   }, []);
 
   const resetProgress = useCallback(() => {
     clearProgress();
-    setProgress(EMPTY_PROGRESS);
+    setProgressState(EMPTY_PROGRESS);
   }, []);
 
   return (

@@ -142,3 +142,42 @@ export function clearProgress(): void {
     // Ignore storage restrictions.
   }
 }
+
+// External store consumed via useSyncExternalStore so SSR and hydration agree.
+let currentProgress: ProgressState = EMPTY_PROGRESS;
+let hydrated = false;
+const listeners = new Set<() => void>();
+
+export function subscribeProgress(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+export function getProgressSnapshot(): ProgressState {
+  if (typeof window === "undefined") return EMPTY_PROGRESS;
+  if (!hydrated) {
+    currentProgress = loadProgress();
+    hydrated = true;
+  }
+  return currentProgress;
+}
+
+export function getServerProgressSnapshot(): ProgressState {
+  return EMPTY_PROGRESS;
+}
+
+export function setProgressState(next: ProgressState): void {
+  currentProgress = next;
+  hydrated = true;
+  saveProgress(next);
+  listeners.forEach((listener) => listener());
+}
+
+/** Test helper: clears the in-memory store between test cases. */
+export function resetProgressStore(): void {
+  currentProgress = EMPTY_PROGRESS;
+  hydrated = false;
+  listeners.clear();
+}

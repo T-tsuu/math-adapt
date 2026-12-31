@@ -1,6 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
 import { afterEach, beforeEach, vi } from "vitest";
+import { resetProgressStore } from "./src/features/portal/lib/progress";
 
 // GSAP animations are verified by their DOM/state effects; jsdom has no compositor.
 vi.mock("gsap", () => {
@@ -52,6 +53,7 @@ afterEach(() => {
 // Fresh matchMedia mock per test: fine pointer, no reduced motion by default.
 beforeEach(() => {
   window.localStorage.clear();
+  resetProgressStore();
   Object.defineProperty(window, "matchMedia", {
     configurable: true,
     writable: true,

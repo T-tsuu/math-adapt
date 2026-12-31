@@ -6,11 +6,16 @@ import {
   clearProgress,
   EMPTY_PROGRESS,
   errorBreakdown,
+  getProgressSnapshot,
+  getServerProgressSnapshot,
   loadProgress,
   overallMastery,
   PROGRESS_STORAGE_KEY,
+  resetProgressStore,
   reviewQueue,
   saveProgress,
+  setProgressState,
+  subscribeProgress,
   type ProgressState,
 } from "./progress";
 
@@ -100,6 +105,27 @@ describe("progress store", () => {
 
     clearProgress();
     expect(loadProgress()).toEqual(EMPTY_PROGRESS);
+  });
+
+  it("keeps the server snapshot empty while the client snapshot loads storage", () => {
+    const state = applyAttempt(
+      EMPTY_PROGRESS,
+      { exerciseId: "reels-02", correct: true, answer: "7", hintsUsed: 0 },
+      NOW,
+    );
+    saveProgress(state);
+
+    expect(getServerProgressSnapshot()).toEqual(EMPTY_PROGRESS);
+    const listener = vi.fn();
+    const unsubscribe = subscribeProgress(listener);
+    expect(getProgressSnapshot()).toEqual(state);
+    expect(getProgressSnapshot()).toBe(getProgressSnapshot()); // stable reference
+
+    setProgressState(EMPTY_PROGRESS);
+    expect(listener).toHaveBeenCalledTimes(1);
+    unsubscribe();
+    resetProgressStore();
+    expect(getProgressSnapshot()).toEqual(EMPTY_PROGRESS);
   });
 
   it("ignores corrupted storage data and storage errors", () => {

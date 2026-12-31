@@ -43,6 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
+      data-scroll-behavior="smooth"
       className={`${instrument.variable} ${manrope.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <head>
