@@ -116,7 +116,12 @@ export function TutorPanel({
   }
 
   return (
-    <div className={cn("glass flex h-full flex-col rounded-[26px] p-5", className)}>
+    <div
+      className={cn(
+        "glass flex max-h-[calc(100svh-4rem)] flex-col rounded-[26px] p-5",
+        className,
+      )}
+    >
       <div className="flex items-center justify-between border-b border-ink/8 pb-4">
         <div className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-terracotta/12 text-terracotta">
@@ -139,7 +144,7 @@ export function TutorPanel({
         </span>
       </div>
 
-      <div className="flex-1 space-y-3 overflow-y-auto py-4 max-h-[360px]">
+      <div className="min-h-0 flex-1 space-y-3 overflow-y-auto py-4">
         <div className="max-w-[90%] rounded-2xl rounded-bl-sm border border-ink/10 bg-cream-0/80 px-4 py-3 text-[13px] leading-relaxed text-ink">
           {t.intro}
         </div>

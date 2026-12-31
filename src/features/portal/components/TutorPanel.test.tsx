@@ -45,6 +45,17 @@ describe("TutorPanel", () => {
     expect(screen.getByText("MODE LOCAL")).toBeInTheDocument();
   });
 
+  it("constrains its height to the viewport so the chat scrolls internally", () => {
+    const { container } = render(
+      <LanguageProvider>
+        <TutorPanel exerciseId="limites-01" />
+      </LanguageProvider>,
+    );
+    const card = container.firstElementChild as HTMLElement;
+    expect(card.className).toContain("max-h-[calc(100svh-4rem)]");
+    expect(card.className).not.toContain("h-full");
+  });
+
   it("offers the contextual error explanation action", async () => {
     const user = userEvent.setup();
     vi.stubGlobal(

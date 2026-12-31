@@ -30,6 +30,7 @@ describe("ExerciseWorkspace", () => {
     expect(screen.getByRole("button", { name: "Valider" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Indice 1" })).toBeInTheDocument();
     expect(screen.getByText("Tuteur IA")).toBeInTheDocument();
+    expect(screen.getByText("Tuteur IA").closest(".xl\\:sticky")).toBeInTheDocument();
   });
 
   it("accepts a correct answer and shows the next exercise link", async () => {

@@ -464,11 +464,13 @@ export function ExerciseWorkspace({ exercise }: { exercise: Exercise }) {
         )}
       </div>
 
-      <TutorPanel
-        exerciseId={exercise.id}
-        category={tutorCategory}
-        proofSketch={exercise.proofSketch}
-      />
+      <div className="xl:sticky xl:top-8 xl:self-start">
+        <TutorPanel
+          exerciseId={exercise.id}
+          category={tutorCategory}
+          proofSketch={exercise.proofSketch}
+        />
+      </div>
     </div>
   );
 }
