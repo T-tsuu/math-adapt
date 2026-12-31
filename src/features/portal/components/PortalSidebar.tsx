@@ -209,10 +209,30 @@ export function PortalSidebar() {
   return (
     <>
       {/* Mobile top bar */}
-      <div className="fixed top-3 left-3 right-3 z-40 flex items-center justify-between rounded-2xl glass-opaque px-4 py-2.5 lg:hidden">
-        <span className="font-display text-lg text-ink">
-          Math<span className="italic text-terracotta">Adapt</span>
-        </span>
+      <div className="fixed top-3 left-3 right-3 z-40 flex items-center justify-between rounded-2xl glass-opaque px-3.5 py-2 lg:hidden">
+        <Link
+          href="/"
+          transitionTypes={["nav-back"]}
+          onClick={closeDrawer}
+          className="flex items-center gap-2"
+          aria-label="MathAdapt — accueil"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-cream-0">
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden="true">
+              <path
+                d="M4 17.5V7l4 5.5L12 7l4 5.5L20 7v10.5"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <circle cx="12" cy="4.2" r="1.4" fill="var(--terracotta)" />
+            </svg>
+          </span>
+          <span className="font-display text-lg text-ink">
+            Math<span className="italic text-terracotta">Adapt</span>
+          </span>
+        </Link>
         <button
           type="button"
           onClick={() => setMobileOpen(true)}

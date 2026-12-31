@@ -78,6 +78,13 @@ describe("PortalSidebar", () => {
     expect(screen.queryByRole("button", { name: "Fermer le menu" })).not.toBeInTheDocument();
   });
 
+  it("shows the MathAdapt icon mark in the phone header bar", () => {
+    const { container } = renderSidebar();
+    const mobileBar = container.querySelector(".lg\\:hidden");
+    expect(mobileBar?.querySelector("svg")).toBeInTheDocument();
+    expect(mobileBar?.querySelector("a")).toHaveAttribute("aria-label", "MathAdapt — accueil");
+  });
+
   it("does not render the landing page's top navigation links", () => {
     renderSidebar();
     expect(screen.queryByRole("link", { name: "Méthode" })).not.toBeInTheDocument();
