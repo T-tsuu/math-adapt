@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { SiteHeader } from "@/components/SiteHeader";
+import { COPY } from "../constants/copy";
 import { LandingPage } from "./LandingPage";
 
 function renderLanding() {
@@ -78,6 +79,23 @@ describe("LandingPage", () => {
     renderLanding();
     expect(screen.getByRole("img", { name: /Courbe de fonction/ })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: /Fiche de formules/ })).toBeInTheDocument();
+  });
+
+  it("links every chapter card to its dashboard chapter page", () => {
+    renderLanding();
+    const slugs = [
+      "reels-ensembles",
+      "limites-continuite",
+      "derivation",
+      "etude-fonctions",
+      "suites-numeriques",
+      "integration",
+    ];
+    for (const slug of slugs) {
+      expect(
+        screen.getByRole("link", { name: new RegExp(COPY.fr.chapters.items.find((i) => i.slug === slug)!.name) }),
+      ).toHaveAttribute("href", `/dashboard/chapitres/${slug}`);
+    }
   });
 
   it("hides the hero eyebrow pill and uses an opaque readable exercise card", () => {

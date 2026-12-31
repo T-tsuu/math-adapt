@@ -38,7 +38,7 @@ export interface LandingCopy {
   chapters: {
     index: string;
     title: string;
-    items: Array<{ number: string; name: string; tag: string }>;
+    items: Array<{ number: string; name: string; tag: string; slug: string }>;
   };
   final: {
     eyebrow: string;
@@ -91,12 +91,12 @@ export const COPY: Record<Language, LandingCopy> = {
       index: "03 — LE PROGRAMME",
       title: "6 chapitres. Zéro angle mort.",
       items: [
-        { number: "01", name: "Réels & ensembles", tag: "Bases" },
-        { number: "02", name: "Limites & continuité", tag: "Fonctions" },
-        { number: "03", name: "Dérivation", tag: "Calcul" },
-        { number: "04", name: "Étude de fonctions", tag: "Graphique" },
-        { number: "05", name: "Suites numériques", tag: "Récurrence" },
-        { number: "06", name: "Intégration", tag: "Aires" },
+        { number: "01", name: "Réels & ensembles", tag: "Bases", slug: "reels-ensembles" },
+        { number: "02", name: "Limites & continuité", tag: "Fonctions", slug: "limites-continuite" },
+        { number: "03", name: "Dérivation", tag: "Calcul", slug: "derivation" },
+        { number: "04", name: "Étude de fonctions", tag: "Graphique", slug: "etude-fonctions" },
+        { number: "05", name: "Suites numériques", tag: "Récurrence", slug: "suites-numeriques" },
+        { number: "06", name: "Intégration", tag: "Aires", slug: "integration" },
       ],
     },
     final: {
@@ -148,12 +148,12 @@ export const COPY: Record<Language, LandingCopy> = {
       index: "03 — THE SYLLABUS",
       title: "6 chapters. No blind spots.",
       items: [
-        { number: "01", name: "Reals & sets", tag: "Foundations" },
-        { number: "02", name: "Limits & continuity", tag: "Functions" },
-        { number: "03", name: "Differentiation", tag: "Calculus" },
-        { number: "04", name: "Function analysis", tag: "Graphs" },
-        { number: "05", name: "Number sequences", tag: "Recurrence" },
-        { number: "06", name: "Integration", tag: "Areas" },
+        { number: "01", name: "Reals & sets", tag: "Foundations", slug: "reels-ensembles" },
+        { number: "02", name: "Limits & continuity", tag: "Functions", slug: "limites-continuite" },
+        { number: "03", name: "Differentiation", tag: "Calculus", slug: "derivation" },
+        { number: "04", name: "Function analysis", tag: "Graphs", slug: "etude-fonctions" },
+        { number: "05", name: "Number sequences", tag: "Recurrence", slug: "suites-numeriques" },
+        { number: "06", name: "Integration", tag: "Areas", slug: "integration" },
       ],
     },
     final: {

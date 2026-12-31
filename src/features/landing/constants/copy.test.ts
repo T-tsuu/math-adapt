@@ -20,6 +20,10 @@ describe("landing copy", () => {
       expect(COPY[lang].chapters.items).toHaveLength(6);
       expect(COPY[lang].rail).toHaveLength(4);
     }
+    expect(COPY.fr.chapters.items.map((item) => item.slug)).toEqual(
+      COPY.en.chapters.items.map((item) => item.slug),
+    );
+    expect(COPY.fr.chapters.items[0].slug).toBe("reels-ensembles");
   });
 
   it("contains no empty strings", () => {
